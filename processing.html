@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing Payment</title>
+    <style>
+        /* Light green background and centered layout */
+        body {
+            background-color: #e8f5e9; /* Soft light green */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #2e7d32; /* Dark green for text */
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 24px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* Thick round processing spinner */
+        .spinner {
+            border: 8px solid #c8e6c9; /* Light green track */
+            border-top: 8px solid #4caf50; /* Vibrant green moving part */
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Status Text Messaging */
+        #status-text {
+            font-size: 16px;
+            font-weight: bold;
+            color: #388e3c;
+            min-height: 24px;
+        }
+
+        /* Small Custom Red Alert Window in the center */
+        .alert-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .alert-box {
+            background: #ffebee; /* Light red/pink */
+            border: 2px solid #c62828; /* Dark red border */
+            color: #c62828;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 300px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="spinner" id="loading-spinner"></div>
+        <h1>Processing Your Payment</h1>
+        <p id="status-text">Checking transaction status...</p>
+    </div>
+
+    <div class="alert-overlay" id="error-alert">
+        <div class="alert-box" id="error-message">
+            An error occurred.
+        </div>
+    </div>
+
+    <script>
+(() => {
+  const statusText = document.getElementById('status-text');
+  const spinner = document.getElementById('loading-spinner');
+
+  // This page is reached only after payment3 receives a successful provider status.
+  // Do not claim that an award has been allocated unless a real allocation service confirms it.
+  const confirmed = localStorage.getItem('payment3_confirmed') === 'true';
+  if (!confirmed) {
+    spinner.style.display = 'none';
+    statusText.textContent = 'Payment confirmation not found. Please return to the payment page.';
+    statusText.style.color = '#c62828';
+    return;
+  }
+
+  statusText.textContent = 'Payment confirmed. Preparing your next step…';
+
+  setTimeout(() => {
+    statusText.textContent = 'Finalizing your request…';
+  }, 1000);
+
+  setTimeout(() => {
+    window.location.replace('success.html');
+  }, 5000);
+})();
+</script>
+</body>
+</html>

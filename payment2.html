@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nyota Funds Verification</title>
+<!-- Google Fonts for a clean, professional look -->
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap" rel="stylesheet" />
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+    @media(max-width: 480px){
+  body {
+    zoom: 0.8; /* Optional: slightly zoom out for small screens */
+  }
+  .card {
+    transform: scale(0.9); /* Scale down the card */
+    transform-origin: top; /* Optional: scale from the top */
+  }
+    }
+  /* Reset & Base styles */
+  body {
+    margin: 0;
+    font-family: 'Raleway', sans-serif;
+    background: linear-gradient(135deg, #a8e063, #56ab2f);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+  }
+
+  h1 {
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  /* Main container for profile and payment */
+  .main-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Avatar at the top center with hover & bounce animations */
+  .avatar-wrapper {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: bounceIn 1s ease-out;
+  }
+  .avatar-wrapper:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+  .avatar-box {
+    width: 80px;
+    height: 80px;
+    background-color: #E9EBEE;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid #4CAF50;
+    padding: 5px;
+  }
+  .avatar-box svg {
+    width: 60px;
+    height: 60px;
+  }
+
+  @keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.5); }
+    60% { opacity: 1; transform: scale(1.05); }
+    80% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+  }
+
+  /* Profile section styling */
+  .profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    border-radius: 20px;
+    padding: 10px 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 400px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  /* Hover effect for profile container */
+  .profile-section:hover {
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Title styling */
+  .profile-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 1.5em;
+    color: #2e7d32;
+    margin-bottom: 12px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  /* Profile info container */
+  #profileInfo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Info items with styled labels and numbers */
+  .info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(76, 175, 80, 0.1);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    font-size: 1em;
+    color: #333;
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+  }
+  /* Hover effect for info items */
+  .info-item:hover {
+    background: rgba(76, 175, 80, 0.2);
+    border-left: 4px solid #4CAF50;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+  }
+
+  /* Labels for clarity, wider for numbers/ids */
+  .info-label {
+    font-weight: 700;
+    margin-right: 10px;
+    min-width: 140px;
+    color: #2e7d32;
+  }
+
+  /* Values styled in bold black for numbers, or colored for status */
+  .info-value {
+    flex: 1;
+    text-align: right;
+    font-family: 'Raleway', sans-serif;
+    font-weight: bold;
+    font-size: 1.2em;
+  }
+
+  /* Payment section styles */
+  .payment-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 30px;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    margin-top: 50px;
+    animation: fadeInUp 1s ease-out;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .payment-section h3 {
+    margin-bottom: 20px;
+    font-size: 2em;
+    text-align: center;
+    color: #2e7d32;
+  }
+  .payment-info {
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    text-align: center;
+    color: #333;
+  }
+
+  /* Network delivery fee section styles */
+  .network-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f0f8e0;
+    border-radius: 15px;
+    border: 2px solid #4CAF50;
+  }
+  .network-section h4 {
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    color: #2e7d32;
+    text-align: center;
+  }
+  .network-description {
+    font-size: 1em;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #333;
+  }
+  .network-options {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+  }
+  .network-option {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid #4CAF50;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: #fff;
+  }
+  .network-option.selected {
+    background: #4CAF50;
+    color: #fff;
+  }
+  /* Style for the pay button to update fee */
+  .pay-btn {
+    width: 100%;
+    padding: 15px;
+    background: #4CAF50;
+    color: #fff;
+    font-size: 1.4em;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .pay-btn:hover {
+    background: #388e3c;
+    transform: translateY(-2px);
+  }
+  .pay-btn:disabled {
+    background: #c8e6c9;
+    cursor: not-allowed;
+  }
+
+  /* Floating icons style */
+  .floating-icons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 15px;
+    font-size: 2em;
+    color: #fff;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Error notification style */
+  #errorNotification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #fff;
+    border-left: 5px solid red;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    font-weight: bold;
+    color: red;
+    font-size: 1em;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 9999;
+    max-width: 300px;
+  }
+  #errorNotification.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Spinner for processing modal */
+  .spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #4CAF50;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 15px auto;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Enlarged input fields styles */
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .input-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+    color: #2e7d32;
+  }
+  /* Enlarged input styles */
+  .input-group input[type="text"] {
+    padding: 15px 20px;
+    font-size: 1.2em;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .input-group input[type="text"]:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+  }
+
+  .payment-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);justify-content:center;align-items:center;z-index:99999;padding:18px;box-sizing:border-box}
+  .payment-modal-card{background:#fff;border-radius:16px;padding:26px 22px;text-align:center;width:100%;max-width:390px;max-height:88vh;overflow:auto;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  .payment-modal-card h3{font-size:18px;margin:0 0 9px;color:#2e7d32}
+  .payment-modal-card p{font-size:14px;line-height:1.5;color:#555;margin:0}
+  .payment-timer{margin:14px 0;font-size:25px;font-weight:700;color:#2e7d32;font-variant-numeric:tabular-nums}
+  .modal-action{display:none;width:100%;margin-top:12px;padding:13px 15px;border:0;border-radius:10px;background:#2e7d32;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  .modal-action.secondary{background:#475569}
+  .modal-action:disabled{opacity:.55;cursor:not-allowed}
+  .payment-receipt{display:none;margin-top:17px;padding:14px;border:1px solid #cde8d1;border-radius:12px;background:#f4fbf5;text-align:left}
+  .payment-receipt h4{margin:0 0 10px;text-align:center;color:#237a35}
+  .payment-receipt div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #e2eee4;font-size:12px}
+  .payment-receipt div:last-child{border:0}.payment-receipt strong{text-align:right;overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+
+<h1>Nyota Funds Verification</h1>
+
+<div class="main-container">
+  <!-- Profile Section with Avatar and Personal Details -->
+  <div class="profile-section">
+    <!-- Avatar -->
+    <div class="avatar-wrapper" id="avatarWrapper" title="Click to change color!">
+      <div class="avatar-box" id="avatarBox">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <circle cx="50" cy="35" r="20" fill="#FFFFFF"/>
+          <path d="M10 90 C10 60, 90 60, 90 90 L90 100 L10 100 Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </div>
+    <!-- Personal Details with bold numbers -->
+    <div class="profile-title">Nyota Profile</div>
+    <div id="profileInfo">
+      <div class="info-item">
+        <div class="info-label">Client Name:</div>
+        <div class="info-value" id="name"></div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Contact Number:</div>
+        <div class="info-value" id="phone"></div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">National ID:</div>
+        <div class="info-value" id="idNumber"></div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Residence County:</div>
+        <div class="info-value" id="county"></div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Age:</div>
+        <div class="info-value" id="age"></div>
+      </div>
+      <!-- Processing Fee: show "Completed" in green -->
+      <div class="info-item">
+        <div class="info-label">Processing Fee:</div>
+        <div class="info-value" style="color: green; font-weight: 700;">Completed</div>
+      </div>
+      <!-- Deliver Fee: Pending in orange -->
+      <div class="info-item">
+        <div class="info-label">Delivery Fee:</div>
+        <div class="info-value" style="color: orange; font-weight: 700;">Pending</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Section -->
+  <div class="payment-section">
+    <h3>Network Delivery Charges</h3>
+    <div class="payment-info">
+      You're required to pay Network Delivery Ksh <span id="amountDisplay">100</span> to unlock your award.
+    </div>
+
+    <!-- Network Delivery Fee Section -->
+    <div class="network-section">
+      <h4>Network Delivery Fee</h4>
+      <div class="network-description">
+        Kindly choose where your funds should be transferred to. Every network has its coverage fee.
+      </div>
+      <div class="network-options">
+        <div class="network-option" data-network="Mpesa" data-fee="1">Mpesa (Ksh1)</div>
+        <div class="network-option" data-network="Airtel" data-fee="550">Airtel (Ksh550)</div>
+      </div>
+    </div>
+
+    <!-- Enlarged Input fields -->
+    <div class="input-group" style="margin-top:20px;">
+      <label for="fullNames">Full Names</label>
+      <input type="text" id="fullNames" placeholder="Enter your full names" />
+    </div>
+    <div class="input-group">
+      <label for="mpesaNumber">Mpesa Number</label>
+      <input type="text" id="mpesaNumber" placeholder="e.g., 0712345678" />
+    </div>
+    <!-- Pay button -->
+    <button class="pay-btn" id="payNow" disabled>Pay Now</button>
+  </div>
+</div>
+
+<!-- Floating icons -->
+<div class="floating-icons">
+  <i class="fas fa-shield-alt"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-thumbs-up"></i>
+</div>
+
+<!-- Error notification -->
+<div id="errorNotification"></div>
+
+<!-- Payment status modal -->
+<div id="processingModal" class="payment-modal" aria-live="polite">
+  <div class="payment-modal-card">
+    <div class="spinner" id="paymentSpinner"></div>
+    <h3 id="processingText">SENDING STK PUSH…</h3>
+    <p id="processingSubText">Please wait while the payment request is sent.</p>
+    <div id="paymentTimer" class="payment-timer" style="display:none">02:00</div>
+    <div id="paymentReceipt" class="payment-receipt" style="display:none">
+      <h4>PAYMENT RECEIPT</h4>
+      <div><span>Status</span><strong>Confirmed by payment provider</strong></div>
+      <div><span>Receipt number</span><strong id="receiptNumber">Not supplied</strong></div>
+      <div><span>Amount</span><strong id="receiptAmount">—</strong></div>
+      <div><span>Phone</span><strong id="receiptPhone">—</strong></div>
+      <div><span>Transaction reference</span><strong id="receiptReference">—</strong></div>
+    </div>
+    <button type="button" class="modal-action" id="checkStatusButton">Check payment status</button>
+    <button type="button" class="modal-action secondary" id="retryPaymentButton">Retry payment</button>
+    <button type="button" class="modal-action" id="continueButton">Continue to next step</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const BACKEND_URL = 'https://server-2nmp.onrender.com';
+  const WAIT_SECONDS = 120;
+  const defaultData = { first_name:'Jane', second_name:'Akinyi', phone_number:'0712345678', id_number:'12345678', county:'Kisumu', age:'32', amount:'100' };
+  let userData = {};
+  try { userData = JSON.parse(localStorage.getItem('nyota_finalData') || '{}'); } catch (e) { console.warn('Could not read saved profile', e); }
+  userData = { ...defaultData, ...userData };
+  const $ = id => document.getElementById(id);
+  $('name').innerText = `${userData.first_name || ''} ${userData.second_name || ''}`.trim() || defaultData.first_name;
+  $('phone').innerText = userData.phone_number || defaultData.phone_number;
+  $('idNumber').innerText = userData.id_number || defaultData.id_number;
+  $('county').innerText = userData.county || defaultData.county;
+  $('age').innerText = userData.age || defaultData.age;
+
+  let selectedFund = {};
+  try { selectedFund = JSON.parse(localStorage.getItem('selectedFund') || '{}'); } catch {}
+  const fallbackAmount = Number.parseInt(selectedFund.fee || userData.amount || '100', 10);
+  $('amountDisplay').innerText = Number.isSafeInteger(fallbackAmount) && fallbackAmount > 0 ? fallbackAmount : 100;
+
+  const mpesaInput = $('mpesaNumber');
+  const fullNamesInput = $('fullNames');
+  const payButton = $('payNow');
+  const modal = $('processingModal');
+  const processingText = $('processingText');
+  const subText = $('processingSubText');
+  const spinner = $('paymentSpinner');
+  const timerEl = $('paymentTimer');
+  const receiptBox = $('paymentReceipt');
+  const checkButton = $('checkStatusButton');
+  const retryButton = $('retryPaymentButton');
+  const continueButton = $('continueButton');
+  const errorBox = $('errorNotification');
+
+  let selectedNetwork = null, selectedFee = 0;
+  let activeCheckoutId = null, activePhone = '', activeAmount = 0;
+  let requestInProgress = false, paymentFinished = false, statusCheckInProgress = false;
+  let pollTimer = null, countdownTimer = null, secondsLeft = WAIT_SECONDS;
+
+  function normalizePhone(value) {
+    let v = String(value || '').replace(/[\s-]/g, '');
+    if (v.startsWith('+254')) v = v.slice(1);
+    if (/^0[17]\d{8}$/.test(v)) return '254' + v.slice(1);
+    if (/^[17]\d{8}$/.test(v)) return '254' + v;
+    if (/^254[17]\d{8}$/.test(v)) return v;
+    return null;
+  }
+  function showError(message) {
+    if (!errorBox) { alert(message); return; }
+    errorBox.innerText = message; errorBox.className = 'show';
+    setTimeout(() => { errorBox.className = ''; }, 6000);
+  }
+  function setAction(button, visible, label, handler) {
+    button.style.display = visible ? 'block' : 'none';
+    button.disabled = false;
+    button.textContent = label;
+    button.onclick = handler || null;
+  }
+  function stopTimers() {
+    if (pollTimer) clearInterval(pollTimer);
+    if (countdownTimer) clearInterval(countdownTimer);
+    pollTimer = countdownTimer = null;
+  }
+  function getCheckoutId(d) {
+    return d?.checkout_id || d?.CheckoutRequestID || d?.checkoutRequestID || d?.checkout_request_id ||
+      d?.data?.checkout_id || d?.data?.CheckoutRequestID || d?.data?.checkoutRequestID || d?.data?.checkout_request_id || null;
+  }
+  function getStatus(d) {
+    const nested = d?.data && typeof d.data === 'object' ? d.data : d;
+    return String(nested?.status || nested?.payment_status || nested?.transaction_status || nested?.result || d?.status || '').trim().toUpperCase();
+  }
+  function validateForm() {
+    const valid = !!normalizePhone(mpesaInput.value) && fullNamesInput.value.trim().length >= 2 && !!selectedNetwork && selectedFee > 0 && !requestInProgress && !paymentFinished;
+    payButton.disabled = !valid;
+  }
+  document.querySelectorAll('.network-option').forEach(option => {
+    option.addEventListener('click', () => {
+      if (requestInProgress || paymentFinished) return;
+      document.querySelectorAll('.network-option').forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+      selectedNetwork = option.getAttribute('data-network');
+      selectedFee = Number.parseInt(option.getAttribute('data-fee'), 10);
+      payButton.textContent = selectedFee > 0 ? `Pay Ksh ${selectedFee}` : 'Pay Now';
+      validateForm();
+    });
+  });
+  fullNamesInput.addEventListener('input', validateForm);
+  mpesaInput.addEventListener('input', validateForm);
+
+  function showWaiting() {
+    modal.style.display = 'flex'; spinner.style.display = 'block'; timerEl.style.display = 'block';
+    receiptBox.style.display = 'none';
+    processingText.textContent = 'STK SENT — WAITING FOR APPROVAL'; processingText.style.color = '#2e7d32';
+    subText.textContent = `A payment prompt was requested for ${activePhone}. Enter your M-Pesa PIN on your phone. This page will continue only after the provider confirms payment.`;
+    setAction(checkButton, true, 'Check payment status', () => checkPaymentStatus(true));
+    setAction(retryButton, false, 'Retry payment'); setAction(continueButton, false, 'Continue to next step');
+  }
+  function startCountdown() {
+    secondsLeft = WAIT_SECONDS;
+    const draw = () => { timerEl.textContent = `${String(Math.floor(secondsLeft/60)).padStart(2,'0')}:${String(secondsLeft%60).padStart(2,'0')}`; };
+    draw();
+    countdownTimer = setInterval(() => {
+      secondsLeft--; draw();
+      if (secondsLeft <= 0) {
+        clearInterval(countdownTimer); countdownTimer = null;
+        spinner.style.display = 'none';
+        processingText.textContent = 'STILL WAITING FOR CONFIRMATION';
+        processingText.style.color = '#a16207';
+        subText.textContent = 'No final status has arrived yet. Do not pay again. Check your M-Pesa messages, then use Check payment status.';
+        setAction(checkButton, true, 'Check payment status', () => checkPaymentStatus(true));
+      }
+    }, 1000);
+  }
+  function showFailure(message) {
+    stopTimers(); requestInProgress = false; spinner.style.display = 'none'; timerEl.style.display = 'none';
+    processingText.textContent = 'PAYMENT NOT COMPLETED'; processingText.style.color = '#dc2626';
+    subText.textContent = message || 'The provider reports that the payment was not completed.';
+    setAction(checkButton, false, 'Check payment status'); setAction(continueButton, false, 'Continue to next step');
+    setAction(retryButton, true, 'Retry payment', () => {
+      // A new attempt is allowed only after a definitive failed/cancelled status.
+      modal.style.display = 'none'; activeCheckoutId = null; paymentFinished = false; requestInProgress = false; validateForm();
+    });
+  }
+  function handleSuccess(data) {
+    if (paymentFinished) return;
+    paymentFinished = true; requestInProgress = false; stopTimers();
+    spinner.style.display = 'none'; timerEl.style.display = 'none';
+    processingText.textContent = 'PAYMENT SUCCESSFUL'; processingText.style.color = '#1b8f3a';
+    subText.textContent = 'The payment provider has confirmed this transaction. Review the receipt before continuing.';
+    const d = data?.data && typeof data.data === 'object' ? data.data : data;
+    const receipt = d?.mpesa_receipt_number || d?.mpesa_receipt || d?.receipt_number || d?.receipt || '';
+    $('receiptNumber').textContent = receipt || 'Not supplied by provider';
+    $('receiptAmount').textContent = 'KES ' + (d?.amount ?? activeAmount);
+    $('receiptPhone').textContent = d?.phone_number || activePhone;
+    $('receiptReference').textContent = activeCheckoutId || '—';
+    receiptBox.style.display = 'block';
+    if (receipt) localStorage.setItem('payment_receipt', receipt);
+    localStorage.setItem('payment2_confirmed', 'true');
+    localStorage.setItem('payment2_checkout_id', activeCheckoutId || '');
+    let fd = {}; try { fd = JSON.parse(localStorage.getItem('nyota_finalData') || '{}'); } catch {}
+    fd.payment2_status = 'CONFIRMED'; fd.payment2_checkout_id = activeCheckoutId; fd.payment2_receipt = receipt;
+    fd.payment2_amount = activeAmount; fd.payment2_phone = activePhone; fd.payment_network = selectedNetwork;
+    localStorage.setItem('nyota_finalData', JSON.stringify(fd));
+    payButton.disabled = true;
+    setAction(checkButton, false, 'Check payment status'); setAction(retryButton, false, 'Retry payment');
+    setAction(continueButton, true, 'Continue to next step', () => { window.location.href = 'payment3.html'; });
+  }
+  async function checkPaymentStatus(manual = false) {
+    if (!activeCheckoutId || paymentFinished || statusCheckInProgress) return;
+    statusCheckInProgress = true; if (manual) { checkButton.disabled = true; checkButton.textContent = 'Checking…'; }
+    try {
+      const response = await fetch(BACKEND_URL + '/api/payments/status/' + encodeURIComponent(activeCheckoutId), { method:'GET', headers:{'Accept':'application/json'}, cache:'no-store' });
+      let body; try { body = await response.json(); } catch { throw new Error('The status service returned an unreadable response.'); }
+      if (!response.ok || body.ok === false) throw new Error(body.message || body.error?.message || 'Status service temporarily unavailable.');
+      const data = body.data || body; const status = getStatus(data);
+      if (status === 'SUCCESS' || status === 'COMPLETED') handleSuccess(data);
+      else if (['FAILED','CANCELLED','CANCELED','TIMEOUT','REJECTED','DECLINED'].includes(status)) showFailure(data?.result_desc || data?.message || 'The provider reports that this payment was cancelled or not completed.');
+      else if (manual) subText.textContent = 'The provider still reports this payment as pending. Enter your PIN if the prompt is on your phone. No next page will open until payment is confirmed.';
+    } catch (err) {
+      console.warn('Payment status check failed:', err);
+      if (manual) subText.textContent = 'Could not reach the status service: ' + err.message + '. Your payment remains unconfirmed. Please try again; do not pay again while the result is unknown.';
+    } finally {
+      statusCheckInProgress = false;
+      if (manual && !paymentFinished && checkButton.style.display !== 'none') { checkButton.disabled = false; checkButton.textContent = 'Check payment status'; }
+    }
+  }
+  async function makePayment() {
+    if (requestInProgress || paymentFinished) return;
+    const name = fullNamesInput.value.trim(); const phone = normalizePhone(mpesaInput.value);
+    if (name.length < 2) { showError('Please enter your full names.'); fullNamesInput.focus(); return; }
+    if (!phone) { showError('Enter a valid Kenyan M-Pesa number.'); mpesaInput.focus(); return; }
+    if (!selectedNetwork || !Number.isSafeInteger(selectedFee) || selectedFee < 1) { showError('Please select a payment network and check the displayed fee.'); return; }
+    requestInProgress = true; activePhone = phone; activeAmount = selectedFee; activeCheckoutId = null;
+    stopTimers(); modal.style.display = 'flex'; spinner.style.display = 'block'; timerEl.style.display = 'none'; receiptBox.style.display = 'none';
+    processingText.textContent = 'SENDING STK PUSH…'; processingText.style.color = '#a16207';
+    subText.textContent = 'Connecting to the secure payment service. Please wait…';
+    setAction(checkButton, false, 'Check payment status'); setAction(retryButton, false, 'Retry payment'); setAction(continueButton, false, 'Continue to next step');
+    payButton.disabled = true;
+    try {
+      const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 35000);
+      let response;
+      try {
+        response = await fetch(BACKEND_URL + '/api/payments/stk', { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify({phone_number:phone, amount:activeAmount}), signal:controller.signal });
+      } finally { clearTimeout(timeout); }
+      let body; try { body = await response.json(); } catch { throw new Error('The payment server returned an unreadable response.'); }
+      if (!response.ok || body.ok === false) throw new Error(body.message || body.error?.message || body.error || `Payment server error (${response.status}).`);
+      const data = body.data || body; activeCheckoutId = getCheckoutId(data);
+      if (!activeCheckoutId) throw new Error('The server accepted the request but did not return a checkout reference. Payment cannot be verified safely. Check your M-Pesa messages and contact support before trying again.');
+      localStorage.setItem('request_id', activeCheckoutId);
+      let fd = {}; try { fd = JSON.parse(localStorage.getItem('nyota_finalData') || '{}'); } catch {}
+      fd.reference_id = activeCheckoutId; fd.payer_name = name; fd.pay_amount = activeAmount; fd.payment_network = selectedNetwork; fd.payment_phone = phone;
+      fd.payment2_status = 'PENDING'; fd.payment2_checkout_id = activeCheckoutId;
+      localStorage.setItem('nyota_finalData', JSON.stringify(fd));
+      // Never trust the STK initiation response as proof of payment. Only the status endpoint can confirm.
+      requestInProgress = false; showWaiting(); startCountdown();
+      pollTimer = setInterval(() => checkPaymentStatus(false), 5000);
+      checkPaymentStatus(false);
+    } catch (err) {
+      requestInProgress = false; stopTimers(); spinner.style.display = 'none'; timerEl.style.display = 'none';
+      processingText.textContent = 'PAYMENT REQUEST COULD NOT BE CONFIRMED'; processingText.style.color = '#dc2626';
+      const networkError = err.name === 'AbortError' ? 'The request timed out.' : (err instanceof TypeError ? 'The browser could not reach the payment server (network, server availability, or CORS issue).' : err.message);
+      subText.textContent = networkError + ' No payment success has been recorded. Check your M-Pesa messages before attempting another payment to avoid a duplicate charge.';
+      setAction(checkButton, false, 'Check payment status'); setAction(continueButton, false, 'Continue to next step');
+      setAction(retryButton, true, 'I checked — retry payment', () => {
+        if (!confirm('Before retrying, confirm that no M-Pesa payment was completed and no money was deducted. Continue?')) return;
+        modal.style.display = 'none'; activeCheckoutId = null; paymentFinished = false; validateForm();
+      });
+      validateForm();
+    }
+  }
+  payButton.addEventListener('click', makePayment);
+  validateForm();
+
+  const avatarWrapper = $('avatarWrapper');
+  const avatarColors = ['#E9EBEE','#dfe3ee','#8b9dc3','#3b5998']; let colorIdx = 0;
+  if (avatarWrapper) avatarWrapper.addEventListener('click', () => { colorIdx = (colorIdx + 1) % avatarColors.length; $('avatarBox').style.backgroundColor = avatarColors[colorIdx]; });
+})();
+</script>
+  <!-- Start of LiveChat (www.livechat.com) code -->
+<script>
+    window.__lc = window.__lc || {};
+    window.__lc.license = 19602038;
+    window.__lc.integration_name = "manual_channels";
+    window.__lc.product_name = "livechat";
+    ;(function(n,t,c){function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}var e={_q:[],_h:null,_v:"2.0",on:function(){i(["on",c.call(arguments)])},once:function(){i(["once",c.call(arguments)])},off:function(){i(["off",c.call(arguments)])},get:function(){if(!e._h)throw new Error("[LiveChatWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},call:function(){i(["call",c.call(arguments)])},init:function(){var n=t.createElement("script");n.async=!0,n.type="text/javascript",n.src="https://cdn.livechatinc.com/tracking.js",t.head.appendChild(n)}};!n.__lc.asyncInit&&e.init(),n.LiveChatWidget=n.LiveChatWidget||e}(window,document,[].slice))
+</script>
+<noscript><a href="https://www.livechat.com/chat-with/19602038/" rel="nofollow">Chat with us</a>, powered by <a href="https://www.livechat.com/?welcome" rel="noopener nofollow" target="_blank">LiveChat</a></noscript>
+<!-- End of LiveChat code -->
+</body>
+</html>
